@@ -1182,5 +1182,5 @@ body header.v3-header .v3-menu-toggle:focus-visible {
 
 /* Supplied transparent PRYCOT wordmark; preserve the previous header logo height. */
 .v3-brand { align-items: center !important; }
-.v3-brand .v3-logo { display: block !important; flex: 0 0 auto !important; width: auto !important; height: 44px !important; max-width: min(42vw, 230px) !important; object-fit: contain !important; object-position: left center !important; margin: 0 !important; padding: 0 !important; filter: none !important; }
-@media (max-width: 760px) { .v3-brand .v3-logo { height: 32px !important; max-width: min(42vw, 170px) !important; } }
+.v3-brand .v3-logo { display: block !important; flex: 0 0 auto !important; width: auto !important; height: 22px !important; max-width: min(21vw, 115px) !important; object-fit: contain !important; object-position: left center !important; margin: 0 !important; padding: 0 !important; filter: none !important; }
+@media (max-width: 760px) { .v3-brand .v3-logo { height: 16px !important; max-width: min(21vw, 85px) !important; } }

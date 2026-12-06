@@ -1,4 +1,14 @@
 (function () {
+
+  function ensureLockedLogoStyles() {
+    if (document.querySelector('link[data-prycot-logo-lock]')) return;
+    const link = document.createElement('link');
+    link.rel = 'stylesheet';
+    link.href = '/logo-lock.css?v=20261206-locked-v1';
+    link.dataset.prycotLogoLock = 'true';
+    document.head.append(link);
+  }
+  ensureLockedLogoStyles();
   'use strict';
 
   const navItems = [

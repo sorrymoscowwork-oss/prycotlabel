@@ -44,7 +44,7 @@ button, a, input[type="submit"] { -webkit-tap-highlight-color: transparent; }
   -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
 }
 .v3-brand { position: absolute; left: var(--gutter); top: 50%; display: inline-flex; flex: 0 0 auto; align-items: baseline; gap: 13px; min-width: 0; max-width: calc(100% - 172px); transform: translateY(-50%); }
-.v3-logo { display: inline-block; color: var(--ink); font: italic 800 30px/.9 Helvetica, Arial, sans-serif; letter-spacing: -.075em; white-space: nowrap; }
+.v3-logo { display: inline-block; height: 22px; width: auto; color: var(--ink); font: italic 800 30px/.9 Helvetica, Arial, sans-serif; letter-spacing: -.075em; white-space: nowrap; }
 .v3-title { max-width: min(38vw, 390px); overflow: hidden; color: var(--muted); font-size: 13px; font-weight: 550; letter-spacing: .01em; text-overflow: ellipsis; white-space: nowrap; }
 .v3-menu-toggle {
   position: absolute; top: 50%; right: var(--gutter); display: inline-flex; align-items: center; justify-content: center; gap: 15px; min-width: 124px; height: 44px; margin: 0;
@@ -457,7 +457,7 @@ body.prycotlink-public-release .v3-header, body.prycotlink-public-release .v3-ov
   :root { --header: 68px; --gutter: 22px; }
   .v3-header { gap: 10px; }
   .v3-brand { max-width: calc(100% - 158px); }
-  .v3-logo { font-size: 27px; }
+  .v3-logo { height: 16px; font-size: 13.5px; }
   .v3-title { max-width: 35vw; font-size: 11px; }
   .v3-menu-toggle { min-width: 102px; height: 42px; gap: 9px; padding: 0 11px; font-size: 10px; }
   .v3-overlay { padding-top: 25px; }

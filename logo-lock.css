@@ -6,7 +6,7 @@ html body .brand img.logo,
 html body .brand-logo img.logo,
 html body a.brand img.logo,
 html body .brand img.admin-logo,
-html body .pl-live-release header.release-topbar > .release-brand-group > a.release-brand > img.release-brand-logo {
+html body.prycotlink-public-release .pl-live-release header.release-topbar > .release-brand-group > a.release-brand > img.release-brand-logo {
  display:block!important;width:auto!important;height:22px!important;max-height:22px!important;
  max-width:min(21vw,115px)!important;object-fit:contain!important;object-position:left center!important;
  margin:0!important;padding:0!important;filter:none!important;

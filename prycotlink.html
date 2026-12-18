@@ -891,7 +891,33 @@ function setReleaseNoindex(){let robots=document.querySelector('meta[name="robot
     overlay.addEventListener('click',e=>{if(e.target===overlay)closeQr()});
   }
   let ticking=false;const updateBrand=()=>{if(innerWidth>760){release.classList.remove('mobile-brand-hidden')}else{release.classList.toggle('mobile-brand-hidden',scrollY>80)}ticking=false};addEventListener('scroll',()=>{if(!ticking){requestAnimationFrame(updateBrand);ticking=true}},{passive:true});addEventListener('resize',updateBrand);updateBrand()}history.replaceState({},'', '/'+r.slug)}
- if(releaseSlug&&!editSlug){fetch(API+'/api/release?slug='+encodeURIComponent(releaseSlug),{headers:authHeaders()}).then(r=>r.json()).then(d=>{if(d.ok&&d.release){renderRelease(d.release);document.documentElement.classList.add('boot-ready')}else{setReleaseNoindex();document.documentElement.classList.remove('release-boot');document.documentElement.classList.add('boot-ready')}}).catch(()=>{setReleaseNoindex();document.documentElement.classList.remove('release-boot');document.documentElement.classList.add('boot-ready')});return}
+  function showReleaseLoadError(message){
+    setReleaseNoindex();
+    const intro=document.querySelector('.pl-intro'),form=document.getElementById('prycotlinkForm');
+    if(intro)intro.style.display='none';
+    if(form)form.style.display='none';
+    const page=document.querySelector('main.prycotlink-page')||document.querySelector('main.page');
+    if(page){
+      const panel=document.createElement('section');
+      panel.setAttribute('role','status');
+      panel.style.cssText='max-width:760px;min-height:42vh;margin:0 auto;padding:90px 24px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#f4f4f4';
+      const heading=document.createElement('h1');
+      heading.textContent='RELEASE PAGE UNAVAILABLE';
+      heading.style.cssText='margin:0 0 14px;font:500 22px/1.2 Helvetica,Arial,sans-serif;letter-spacing:.06em';
+      const copy=document.createElement('p');
+      copy.textContent=message;
+      copy.style.cssText='max-width:460px;margin:0 0 24px;color:#999;font:13px/1.6 Helvetica,Arial,sans-serif';
+      const retry=document.createElement('button');
+      retry.type='button';retry.textContent='TRY AGAIN';
+      retry.style.cssText='padding:13px 22px;border:1px solid #555;border-radius:999px;background:transparent;color:#fff;font:11px Helvetica,Arial,sans-serif;letter-spacing:.1em;cursor:pointer';
+      retry.addEventListener('click',()=>location.reload());
+      panel.append(heading,copy,retry);page.appendChild(panel);
+    }
+    document.title='Release page unavailable | PRYCOTLINK';
+    document.documentElement.classList.remove('release-boot');
+    document.documentElement.classList.add('boot-ready');
+  }
+  if(releaseSlug&&!editSlug){fetch(API+'/api/release?slug='+encodeURIComponent(releaseSlug),{headers:authHeaders()}).then(r=>{if(!r.ok)throw new Error('HTTP '+r.status);return r.json()}).then(d=>{if(d.ok&&d.release){renderRelease(d.release);document.documentElement.classList.add('boot-ready')}else{showReleaseLoadError('This release page could not be found. Check the link and try again.')}}).catch(()=>{showReleaseLoadError('We could not load this release page right now. Please try again in a moment.')});return}
  if(!form){document.documentElement.classList.add('boot-ready');return}
  trackAnalytics({action:'visit',pageType:'form',pageKey:'form'}).then(loadFormStats);
  const title=document.getElementById('releaseTitle'),artist=document.getElementById('artist'),upc=document.getElementById('upc'),slug=document.getElementById('slug'),bio=document.getElementById('bio'),bioCount=document.getElementById('bioCount'),management=document.getElementById('management'),managementCount=document.getElementById('managementCount');const coverInput=document.getElementById('coverInput'),coverPreview=document.getElementById('coverPreview'),coverLabel=document.getElementById('coverLabel');const videoFields=document.getElementById('videoFields'),addVideo=document.getElementById('addVideo');const createButton=document.getElementById('createButton');let coverFile=null,coverPreviewUrl='',isSubmitting=false;
